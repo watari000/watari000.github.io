@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saru Studio — 小さなWebゲームと読み物のスタジオ</title>
+  <meta name="description" content="Saru Studio（saru-studio.com）は、インストール不要でスマホ・PCから遊べる無料ブラウザゲームと解説読み物を制作・公開するスタジオです。" />
+  <meta name="theme-color" content="#f6f2ea" />
+  <link rel="canonical" href="https://saru-studio.com/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314533c'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23f6f2ea'%3ES%3C/text%3E%3C/svg%3E" />
+  <meta property="og:site_name" content="Saru Studio" />
+  <meta property="og:title" content="Saru Studio — 小さなWebゲームと読み物のスタジオ" />
+  <meta property="og:description" content="インストール不要ですぐ遊べるブラウザゲーム『HOW MUCH, WORLD?』などを公開しています。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://saru-studio.com/" />
+  <meta property="og:image" content="https://saru-studio.com/how-much-world/images/ogp.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=IBM+Plex+Mono:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #f6f2ea;
+      --paper-card: #ffffff;
+      --paper-tint: #ede7db;
+      --rule: #d5ccbc;
+      --rule-strong: #b9ae9a;
+      --ink: #1c1917;
+      --ink-secondary: #44403c;
+      --ink-muted: #5f5953;
+      --green: #14533c;
+      --green-dark: #0d3a29;
+      --green-soft: #e4efe9;
+      --red: #b93829;
+      --font-serif: "Fraunces", "Noto Sans JP", Georgia, serif;
+      --font-mono: "IBM Plex Mono", monospace;
+      --font-sans: "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--paper);
+      background-image: radial-gradient(rgba(28, 25, 23, 0.065) 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: var(--ink);
+      line-height: 1.85;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-feature-settings: "palt" 1;
+    }
+
+    a { color: var(--green); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    a:focus-visible { outline: 2.5px solid var(--green); outline-offset: 2px; }
+
+    .site-header {
+      background: rgba(246, 242, 234, 0.94);
+      border-bottom: 1.5px solid var(--ink);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .header-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .brand {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .brand span { color: var(--green); }
+    .brand:hover { text-decoration: none; }
+    .header-nav {
+      display: flex;
+      gap: 18px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+    .header-nav a { color: var(--ink-secondary); }
+    .header-nav a:hover { color: var(--green); text-decoration: none; }
+
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 44px 20px 72px;
+    }
+
+    .hero {
+      border-bottom: 1.5px solid var(--ink);
+      padding-bottom: 28px;
+      margin-bottom: 36px;
+    }
+    .hero-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--green);
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.1rem, 5vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+    .hero h1 span { color: var(--green); }
+    .hero p {
+      font-size: 1rem;
+      color: var(--ink-secondary);
+      max-width: 620px;
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--ink);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .section-title small {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .feature-card {
+      background: var(--paper-card);
+      border: 1.5px solid var(--ink);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 6px 6px 0 var(--paper-tint);
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      margin-bottom: 26px;
+    }
+    .feature-thumb {
+      background: var(--paper);
+      border-right: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow: hidden;
+    }
+    .feature-thumb img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      border-radius: 6px;
+    }
+    .feature-body {
+      padding: 24px 24px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      justify-content: space-between;
+    }
+    .tag {
+      display: inline-block;
+      width: fit-content;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--green);
+      background: var(--green-soft);
+      border: 1px solid rgba(20, 83, 60, 0.28);
+      padding: 2px 9px;
+      border-radius: 4px;
+    }
+    .feature-body h2 {
+      font-family: var(--font-serif);
+      font-size: 1.6rem;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .feature-sub {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: -6px;
+    }
+    .feature-body p {
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+      line-height: 1.72;
+    }
+    .feature-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 13px 18px;
+      border-radius: 8px;
+      background: var(--green);
+      border: 1.5px solid var(--green-dark);
+      box-shadow: 0 3px 0 var(--green-dark);
+      color: #fff;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .btn-primary:hover { background: #186247; text-decoration: none; }
+    .btn-primary:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--green-dark); }
+    .sub-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .sub-links a { color: var(--ink-secondary); text-decoration: underline; text-underline-offset: 3px; }
+    .sub-links a:hover { color: var(--green); }
+
+    .coming-card {
+      border: 1.5px dashed var(--rule-strong);
+      border-radius: 12px;
+      padding: 20px 22px;
+      background: rgba(255, 255, 255, 0.55);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 44px;
+    }
+    .coming-card strong { font-size: 0.96rem; color: var(--ink); }
+    .coming-card span { font-size: 0.84rem; color: var(--ink-muted); }
+
+    .info-box {
+      border-top: 1.5px solid var(--ink);
+      padding-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+    .info-item h3 {
+      font-size: 0.92rem;
+      font-weight: 900;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+    .info-item p {
+      font-size: 0.86rem;
+      color: var(--ink-secondary);
+      line-height: 1.7;
+    }
+
+    footer {
+      border-top: 1.5px solid var(--ink);
+      background: var(--paper-tint);
+      padding: 28px 20px 36px;
+      text-align: center;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 22px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .footer-links a { color: var(--ink-secondary); }
+    .footer-links a:hover { color: var(--green); }
+    .footer-copy {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+    }
+
+    @media (max-width: 720px) {
+      main { padding: 28px 16px 56px; }
+      .feature-card { grid-template-columns: 1fr; }
+      .feature-thumb { border-right: none; border-bottom: 1px solid var(--rule); aspect-ratio: 1200 / 630; }
+      .feature-body { padding: 20px 18px; }
+      .header-nav { gap: 12px; font-size: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/">Saru <span>Studio</span></a>
+      <nav class="header-nav" aria-label="メインナビゲーション">
+        <a href="/how-much-world/">ゲーム</a>
+        <a href="/how-much-world/prices/">物価解説</a>
+        <a href="/how-much-world/contact.html">お問い合わせ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-eyebrow">WEB GAMES &amp; DATA NOTES</div>
+      <h1>Saru <span>Studio</span></h1>
+      <p>
+        アプリ登録なし・無料でスマホやPCからすぐ遊べる、小さなWebゲームと身近なデータの読み物を公開している個人スタジオです。
+      </p>
+    </section>
+
+    <div class="section-title">
+      <span>公開中のコンテンツ</span>
+      <small>PUBLISHED</small>
+    </div>
+
+    <article class="feature-card">
+      <div class="feature-thumb">
+        <img src="https://saru-studio.com/how-much-world/images/ogp.png" alt="HOW MUCH, WORLD? 世界の物価サバイバル" width="1200" height="630" />
+      </div>
+      <div class="feature-body">
+        <div>
+          <span class="tag">NEW / 2026</span>
+          <h2 style="margin-top:10px;">HOW MUCH, WORLD?</h2>
+          <p class="feature-sub">世界の物価サバイバル</p>
+          <p style="margin-top:8px;">
+            水1本からワンルームの家賃まで。世界100問からランダム10問の値段を予想し、正解とのズレのダメージから生き残るクイズゲーム。日本語（円）・英語（ドル）対応。
+          </p>
+        </div>
+        <div class="feature-actions">
+          <a class="btn-primary" href="/how-much-world/">
+            <span>ゲームを遊ぶ</span><span>→</span>
+          </a>
+          <div class="sub-links">
+            <a href="/how-much-world/how-to-play.html">遊び方・ルール</a>
+            <a href="/how-much-world/prices/">世界の物価解説（全100問）</a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <div class="coming-card">
+      <strong>次回作を準備中</strong>
+      <span>新しいブラウザゲーム・データ読み物もこのページから順次公開予定です。</span>
+    </div>
+
+    <section class="info-box" aria-label="サイト案内">
+      <div class="info-item">
+        <h3>登録不要・無料</h3>
+        <p>すべてのコンテンツはブラウザだけで完結します。会員登録やインストールは不要です。</p>
+      </div>
+      <div class="info-item">
+        <h3>お問い合わせ</h3>
+        <p>不具合のご報告やご感想・ご要望は、<a href="/how-much-world/contact.html">お問い合わせページ</a>（Google フォーム）からお送りいただけます。</p>
+      </div>
+      <div class="info-item">
+        <h3>ポリシー・規約</h3>
+        <p><a href="/how-much-world/privacy.html">プライバシーポリシー</a> と <a href="/how-much-world/terms.html">利用規約・免責事項</a> を公開しています。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-links">
+      <a href="/how-much-world/">HOW MUCH, WORLD?</a>
+      <a href="/how-much-world/prices/">世界の物価解説</a>
+      <a href="/how-much-world/contact.html">お問い合わせ</a>
+      <a href="/how-much-world/privacy.html">プライバシーポリシー</a>
+      <a href="/how-much-world/terms.html">利用規約・免責事項</a>
+    </div>
+    <p class="footer-copy">&copy; 2026 Saru Studio</p>
+  </footer>
+</body>
+</html>

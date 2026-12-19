@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+User-agent: Mediapartners-Google
+Allow: /
+
+Sitemap: https://saru-studio.com/sitemap.xml
+Sitemap: https://saru-studio.com/how-much-world/sitemap.xml
