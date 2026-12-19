@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JXJXJRSG4C"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-JXJXJRSG4C');
+  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Saru Studio — 小さなWebゲームと読み物のスタジオ</title>
@@ -256,6 +264,27 @@
     .coming-card strong { font-size: 0.96rem; color: var(--ink); }
     .coming-card span { font-size: 0.84rem; color: var(--ink-muted); }
 
+    .article-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+    .mini-article {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--paper-card);
+      border: 1px solid var(--rule-strong);
+      border-top: 3px solid var(--ink);
+      padding: 16px 18px;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .mini-article:hover { border-top-color: var(--green); text-decoration: none; }
+    .mini-article small { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700; color: var(--green); }
+    .mini-article strong { font-size: 0.94rem; line-height: 1.45; color: var(--ink); }
+
     .info-box {
       border-top: 1.5px solid var(--ink);
       padding-top: 24px;
@@ -357,6 +386,38 @@
         </div>
       </div>
     </article>
+
+    <div class="section-title">
+      <span>世界の物価コラム（全10本）</span>
+      <small><a href="/how-much-world/prices/">一覧を見る →</a></small>
+    </div>
+
+    <div class="article-list">
+      <a class="mini-article" href="/how-much-world/prices/big-mac-zurich.html">
+        <small>スイス・チューリッヒ</small>
+        <strong>ビッグマックが約1,350円になる理由</strong>
+      </a>
+      <a class="mini-article" href="/how-much-world/prices/nyc-ramen-tip.html">
+        <small>アメリカ・ニューヨーク</small>
+        <strong>ラーメン1杯が約3,800円になる会計の仕組み</strong>
+      </a>
+      <a class="mini-article" href="/how-much-world/prices/san-francisco-rent.html">
+        <small>アメリカ・サンフランシスコ</small>
+        <strong>ワンルーム家賃が約42万円になる背景</strong>
+      </a>
+      <a class="mini-article" href="/how-much-world/prices/singapore-gap.html">
+        <small>シンガポール</small>
+        <strong>屋台飯650円 vs 家賃36万円の二極化</strong>
+      </a>
+      <a class="mini-article" href="/how-much-world/prices/bangkok-gap.html">
+        <small>タイ・バンコク</small>
+        <strong>水50円 vs 高級バー2,600円の52倍格差</strong>
+      </a>
+      <a class="mini-article" href="/how-much-world/prices/nordic-prices.html">
+        <small>北欧5か国</small>
+        <strong>北欧の物価はなぜ高い？徹底比較</strong>
+      </a>
+    </div>
 
     <div class="coming-card">
       <strong>次回作を準備中</strong>
