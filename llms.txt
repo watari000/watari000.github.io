@@ -1,0 +1,18 @@
+# Saru Studio
+
+> Independent studio creating free, no-signup browser games and interactive data guides in Japanese and English.
+
+## Main Sites & Projects
+- [Saru Studio Portal](https://saru-studio.com/): Studio homepage linking to all published games and guides.
+- [HOW MUCH, WORLD? — 世界の物価当てクイズ](https://saru-studio.com/how-much-world/): 10-question global price guessing browser game (JPY/USD, 100-item pool, Daily 10 mode).
+- [HOW MUCH, WORLD? — English Overview](https://saru-studio.com/how-much-world/en/): English entry page and USD guide.
+- [HIGHER OR LOWER? — 世界の物価2択クイズ](https://saru-studio.com/how-much-world/higher-or-lower/): Two-choice price comparison streak quiz reusing the 100-item global dataset.
+- [Global Price Database & Articles (JP)](https://saru-studio.com/how-much-world/prices/): 100 estimated 2026 city prices and 27 price explainers/rankings.
+- [Global Price Database & Articles (EN)](https://saru-studio.com/how-much-world/en/prices/): Searchable USD/JPY database and 10 English guides.
+- [Creator & Education Kit](https://saru-studio.com/how-much-world/creators.html): Free permission for streaming, videos, classrooms, and citations with credit.
+
+## Policies & Contact
+- Detailed LLM Directory: https://saru-studio.com/how-much-world/llms.txt
+- Terms: https://saru-studio.com/how-much-world/terms.html
+- Privacy: https://saru-studio.com/how-much-world/privacy.html
+- Contact: https://saru-studio.com/how-much-world/contact.html
