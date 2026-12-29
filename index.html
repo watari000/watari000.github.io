@@ -14,15 +14,15 @@
      crossorigin="anonymous"></script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Saru Studio — 小さなWebゲームと読み物のスタジオ</title>
-  <meta name="description" content="Saru Studio（saru-studio.com）は、インストール不要でスマホ・PCから遊べる無料ブラウザゲームと解説読み物を制作・公開するスタジオです。" />
+  <title>Saru Studio — 世界の物価シミュレーター・無料Webゲーム・データ解説</title>
+  <meta name="description" content="Saru Studio（saru-studio.com）は、世界100都市の物価データをもとにした無料シミュレーター（1万円予算比較・海外旅行総予算試算）、ブラウザゲーム2本、日英の解説記事を公開している個人Webスタジオです。" />
   <meta name="theme-color" content="#f6f2ea" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <link rel="canonical" href="https://saru-studio.com/" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314533c'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23f6f2ea'%3ES%3C/text%3E%3C/svg%3E" />
   <meta property="og:site_name" content="Saru Studio" />
-  <meta property="og:title" content="Saru Studio — 小さなWebゲームと読み物のスタジオ" />
-  <meta property="og:description" content="インストール不要ですぐ遊べるブラウザゲーム『HOW MUCH, WORLD?』などを公開しています。" />
+  <meta property="og:title" content="Saru Studio — 世界の物価シミュレーター・無料Webゲーム・データ解説" />
+  <meta property="og:description" content="世界100都市の物価を「遊ぶ・計算する・読み解く」。無料ブラウザゲーム2本・実用シミュレーター2本・徹底解説ガイドを公開。" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://saru-studio.com/" />
   <meta property="og:image" content="https://saru-studio.com/how-much-world/images/ogp.png" />
@@ -64,6 +64,7 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { overflow-x: hidden; }
 
     body {
       font-family: var(--font-sans);
@@ -90,13 +91,13 @@
       z-index: 10;
     }
     .header-inner {
-      max-width: 860px;
+      max-width: 900px;
       margin: 0 auto;
       padding: 14px 20px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 16px;
+      gap: 14px;
     }
     .brand {
       font-family: var(--font-serif);
@@ -104,12 +105,14 @@
       font-weight: 800;
       letter-spacing: -0.02em;
       color: var(--ink);
+      white-space: nowrap;
     }
     .brand span { color: var(--green); }
     .brand:hover { text-decoration: none; }
     .header-nav {
       display: flex;
-      gap: 18px;
+      flex-wrap: wrap;
+      gap: 10px 16px;
       font-size: 0.84rem;
       font-weight: 700;
     }
@@ -119,15 +122,15 @@
     main {
       flex: 1;
       width: 100%;
-      max-width: 860px;
+      max-width: 900px;
       margin: 0 auto;
-      padding: 44px 20px 72px;
+      padding: 40px 20px 72px;
     }
 
     .hero {
       border-bottom: 1.5px solid var(--ink);
       padding-bottom: 28px;
-      margin-bottom: 36px;
+      margin-bottom: 34px;
     }
     .hero-eyebrow {
       font-family: var(--font-mono);
@@ -148,20 +151,44 @@
     }
     .hero h1 span { color: var(--green); }
     .hero p {
-      font-size: 1rem;
+      font-size: 0.98rem;
       color: var(--ink-secondary);
-      max-width: 620px;
+      max-width: 68ch;
+      margin-bottom: 16px;
+    }
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      border-top: 1.5px solid var(--ink);
+      border-bottom: 1.5px solid var(--ink);
+      background: var(--paper-card);
+      margin-top: 20px;
+    }
+    .stat-item {
+      padding: 12px 16px;
+      border-right: 1px solid var(--rule);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-item small {
+      display: block; font-family: var(--font-mono); font-size: 0.66rem;
+      color: var(--ink-muted); letter-spacing: 0.08em;
+    }
+    .stat-item strong {
+      font-family: var(--font-mono); font-size: 1.18rem; color: var(--green);
     }
 
     .section-title {
-      font-size: 1.15rem;
+      font-size: 1.18rem;
       font-weight: 900;
       color: var(--ink);
-      margin-bottom: 18px;
+      margin: 34px 0 16px;
+      padding-bottom: 8px;
+      border-bottom: 1.5px solid var(--ink);
       display: flex;
       align-items: baseline;
       justify-content: space-between;
       gap: 12px;
+      flex-wrap: wrap;
     }
     .section-title small {
       font-family: var(--font-mono);
@@ -169,6 +196,27 @@
       color: var(--ink-muted);
       font-weight: 600;
     }
+
+    .tool-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .tool-card {
+      background: var(--paper-card);
+      border: 1.5px solid var(--ink);
+      border-top: 4px solid var(--green);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 4px 4px 0 var(--paper-tint);
+    }
+    .tool-card h3 { font-size: 1.08rem; font-weight: 900; color: var(--ink); line-height: 1.38; }
+    .tool-card p { font-size: 0.88rem; color: var(--ink-secondary); line-height: 1.72; }
 
     .feature-card {
       background: var(--paper-card);
@@ -178,7 +226,7 @@
       box-shadow: 6px 6px 0 var(--paper-tint);
       display: grid;
       grid-template-columns: 1.05fr 1fr;
-      margin-bottom: 26px;
+      margin-bottom: 22px;
     }
     .feature-thumb {
       background: var(--paper);
@@ -218,75 +266,40 @@
     }
     .feature-body h2 {
       font-family: var(--font-serif);
-      font-size: 1.6rem;
+      font-size: 1.55rem;
       font-weight: 800;
       line-height: 1.1;
       letter-spacing: -0.02em;
       color: var(--ink);
     }
-    .feature-sub {
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: var(--ink);
-      margin-top: -6px;
-    }
-    .feature-body p {
-      font-size: 0.9rem;
-      color: var(--ink-secondary);
-      line-height: 1.72;
-    }
-    .feature-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 6px;
-    }
+    .feature-sub { font-size: 0.92rem; font-weight: 700; color: var(--ink); margin-top: -6px; }
+    .feature-body p { font-size: 0.89rem; color: var(--ink-secondary); line-height: 1.72; }
+    .feature-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
     .btn-primary {
       display: inline-flex;
       justify-content: space-between;
       align-items: center;
-      padding: 13px 18px;
+      padding: 12px 18px;
       border-radius: 8px;
       background: var(--green);
       border: 1.5px solid var(--green-dark);
       box-shadow: 0 3px 0 var(--green-dark);
       color: #fff;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 700;
       text-decoration: none;
     }
     .btn-primary:hover { background: #186247; text-decoration: none; }
     .btn-primary:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--green-dark); }
-    .sub-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px 16px;
-      font-size: 0.8rem;
-      font-weight: 700;
-    }
+    .sub-links { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 0.8rem; font-weight: 700; }
     .sub-links a { color: var(--ink-secondary); text-decoration: underline; text-underline-offset: 3px; }
     .sub-links a:hover { color: var(--green); }
-
-    .coming-card {
-      border: 1.5px dashed var(--rule-strong);
-      border-radius: 12px;
-      padding: 20px 22px;
-      background: rgba(255, 255, 255, 0.55);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 44px;
-    }
-    .coming-card strong { font-size: 0.96rem; color: var(--ink); }
-    .coming-card span { font-size: 0.84rem; color: var(--ink-muted); }
 
     .article-list {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 14px;
-      margin-bottom: 36px;
+      margin-bottom: 30px;
     }
     .mini-article {
       display: flex;
@@ -302,6 +315,27 @@
     .mini-article:hover { border-top-color: var(--green); text-decoration: none; }
     .mini-article small { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700; color: var(--green); }
     .mini-article strong { font-size: 0.94rem; line-height: 1.45; color: var(--ink); }
+    .mini-article span { font-size: 0.8rem; color: var(--ink-secondary); line-height: 1.55; }
+
+    .editorial-box {
+      background: var(--paper-card);
+      border: 1.5px solid var(--ink);
+      border-radius: 12px;
+      padding: 22px 24px;
+      margin-bottom: 28px;
+    }
+    .editorial-box h3 { font-size: 1.02rem; font-weight: 900; margin-bottom: 10px; color: var(--ink); }
+    .editorial-box p { font-size: 0.9rem; color: var(--ink-secondary); margin-bottom: 12px; }
+    .editorial-box ul { margin-left: 20px; font-size: 0.88rem; color: var(--ink-secondary); }
+    .editorial-box li { margin-bottom: 6px; }
+
+    .faq-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 34px; }
+    .faq-item {
+      background: var(--paper-card); border: 1px solid var(--rule-strong);
+      border-radius: 10px; padding: 14px 18px;
+    }
+    .faq-item strong { display: block; font-size: 0.92rem; color: var(--ink); margin-bottom: 6px; }
+    .faq-item p { font-size: 0.86rem; color: var(--ink-secondary); line-height: 1.7; }
 
     .info-box {
       border-top: 1.5px solid var(--ink);
@@ -310,17 +344,8 @@
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 18px;
     }
-    .info-item h3 {
-      font-size: 0.92rem;
-      font-weight: 900;
-      margin-bottom: 6px;
-      color: var(--ink);
-    }
-    .info-item p {
-      font-size: 0.86rem;
-      color: var(--ink-secondary);
-      line-height: 1.7;
-    }
+    .info-item h3 { font-size: 0.92rem; font-weight: 900; margin-bottom: 6px; color: var(--ink); }
+    .info-item p { font-size: 0.86rem; color: var(--ink-secondary); line-height: 1.7; }
 
     footer {
       border-top: 1.5px solid var(--ink);
@@ -332,25 +357,23 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 10px 22px;
+      gap: 10px 20px;
       font-size: 0.82rem;
       font-weight: 700;
       margin-bottom: 12px;
     }
     .footer-links a { color: var(--ink-secondary); }
     .footer-links a:hover { color: var(--green); }
-    .footer-copy {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--ink-muted);
-    }
+    .footer-copy { font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-muted); }
 
     @media (max-width: 720px) {
       main { padding: 28px 16px 56px; }
       .feature-card { grid-template-columns: 1fr; }
       .feature-thumb { border-right: none; border-bottom: 1px solid var(--rule); aspect-ratio: 1200 / 630; }
       .feature-body { padding: 20px 18px; }
-      .header-nav { gap: 12px; font-size: 0.8rem; }
+      .header-nav { gap: 8px 12px; font-size: 0.78rem; }
+      .stat-item { border-right: none; border-bottom: 1px solid var(--rule); }
+      .stat-item:last-child { border-bottom: none; }
     }
   </style>
 </head>
@@ -359,25 +382,65 @@
     <div class="header-inner">
       <a class="brand" href="/">Saru <span>Studio</span></a>
       <nav class="header-nav" aria-label="メインナビゲーション">
+        <a href="/how-much-world/budget/">予算比較</a>
+        <a href="/how-much-world/trip-budget/">旅行試算</a>
         <a href="/how-much-world/">ゲーム</a>
         <a href="/how-much-world/prices/">物価解説</a>
-        <a href="/how-much-world/contact.html">お問い合わせ</a>
+        <a href="/how-much-world/about.html">運営方針</a>
       </nav>
     </div>
   </header>
 
   <main>
     <section class="hero">
-      <div class="hero-eyebrow">WEB GAMES &amp; DATA NOTES</div>
+      <div class="hero-eyebrow">GLOBAL PRICE TOOLS &amp; WEB GAMES</div>
       <h1>Saru <span>Studio</span></h1>
       <p>
-        アプリ登録なし・無料でスマホやPCからすぐ遊べる、小さなWebゲームと身近なデータの読み物を公開している個人スタジオです。
+        海外旅行の予算感や円安のインパクトを「自分の数字で試す・ゲームで体感する・背景まで理解する」ための個人運営Webスタジオです。世界100都市・100品目の参考価格データ（2026年市街地目安・基準レート <code>1 USD = 150 JPY</code>）をもとに、実用シミュレーター・ブラウザゲーム・日英の解説記事をすべて無料で公開しています。
       </p>
+      <div class="stat-strip" aria-label="サイト規模サマリー">
+        <div class="stat-item"><small>収録データ</small><strong>100 都市・品目</strong></div>
+        <div class="stat-item"><small>実用シミュレーター</small><strong>2 ツール</strong></div>
+        <div class="stat-item"><small>無料ゲーム</small><strong>2 タイトル</strong></div>
+        <div class="stat-item"><small>更新サイクル</small><strong>年2回定期点検</strong></div>
+      </div>
     </section>
 
     <div class="section-title">
-      <span>公開中のコンテンツ</span>
-      <small>PUBLISHED</small>
+      <span>実用シミュレーター（計算・比較ツール）</span>
+      <small>INTERACTIVE TOOLS</small>
+    </div>
+
+    <div class="tool-grid">
+      <article class="tool-card">
+        <div>
+          <span class="tag">SIMULATOR #1</span>
+          <h3 style="margin-top:8px;">1万円（$67）で世界で何が買える？</h3>
+          <p style="margin-top:6px;">
+            スライダーで予算を動かすと、世界100品目が「何個・何杯・何泊」買えるかを一括計算。さらに「ボストンのロブスターロール1個＝ベトナムのフォー何杯？」のような1品目VS比較にも対応しています。
+          </p>
+        </div>
+        <a class="btn-primary" href="/how-much-world/budget/">
+          <span>予算比較を開く</span><span>→</span>
+        </a>
+      </article>
+      <article class="tool-card">
+        <div>
+          <span class="tag">SIMULATOR #2</span>
+          <h3 style="margin-top:8px;">海外旅行 〇日間の総予算シミュレーター</h3>
+          <p style="margin-top:6px;">
+            渡航先エリア・泊数・人数・旅行スタイル（節約／標準／ゆったり）・航空券の概算有無を選ぶだけで、宿泊・食費・現地交通・観光・予備費の内訳と円・ドル合計をその場で試算できます。
+          </p>
+        </div>
+        <a class="btn-primary" href="/how-much-world/trip-budget/">
+          <span>旅行予算を試算する</span><span>→</span>
+        </a>
+      </article>
+    </div>
+
+    <div class="section-title">
+      <span>公開中の無料ブラウザゲーム</span>
+      <small>PUBLISHED GAMES</small>
     </div>
 
     <article class="feature-card">
@@ -386,11 +449,11 @@
       </div>
       <div class="feature-body">
         <div>
-          <span class="tag">NEW / 2026</span>
+          <span class="tag">GAME #1</span>
           <h2 style="margin-top:10px;">HOW MUCH, WORLD?</h2>
           <p class="feature-sub">世界の物価当てクイズ</p>
           <p style="margin-top:8px;">
-            水1本からワンルームの家賃まで。世界100問からランダム10問の値段を予想し、正解とのズレのダメージから生き残るクイズゲーム。日本語（円）・英語（ドル）対応。
+            水1本からワンルームの家賃まで、世界100問からランダム10問の値段を予想し、正解とのズレのダメージから生き残るクイズゲーム。日本語（円）・英語（ドル）自動切替、毎日更新のデイリー10問モードも搭載しています。
           </p>
         </div>
         <div class="feature-actions">
@@ -407,61 +470,17 @@
       </div>
     </article>
 
-    <div class="section-title">
-      <span>世界の物価コラム・ランキング（全27本）</span>
-      <small><a href="/how-much-world/prices/">一覧を見る →</a></small>
-    </div>
-
-    <div class="article-list">
-      <a class="mini-article" href="/how-much-world/prices/big-mac-zurich.html">
-        <small>スイス・チューリッヒ</small>
-        <strong>ビッグマックが約1,350円になる理由</strong>
-      </a>
-      <a class="mini-article" href="/how-much-world/prices/nyc-ramen-tip.html">
-        <small>アメリカ・ニューヨーク</small>
-        <strong>ラーメン1杯が約3,800円になる会計の仕組み</strong>
-      </a>
-      <a class="mini-article" href="/how-much-world/prices/san-francisco-rent.html">
-        <small>アメリカ・サンフランシスコ</small>
-        <strong>ワンルーム家賃が約42万円になる背景</strong>
-      </a>
-      <a class="mini-article" href="/how-much-world/prices/singapore-gap.html">
-        <small>シンガポール</small>
-        <strong>屋台飯650円 vs 家賃36万円の二極化</strong>
-      </a>
-      <a class="mini-article" href="/how-much-world/prices/bangkok-gap.html">
-        <small>タイ・バンコク</small>
-        <strong>水50円 vs 高級バー2,600円の52倍格差</strong>
-      </a>
-      <a class="mini-article" href="/how-much-world/prices/nordic-prices.html">
-        <small>北欧5か国</small>
-        <strong>北欧の物価はなぜ高い？徹底比較</strong>
-      </a>
-      <a class="mini-article" href="/how-much-world/prices/coffee-prices-world.html">
-        <small>テーマ比較</small>
-        <strong>コーヒー1杯の世界地図：200円〜1,400円</strong>
-      </a>
-      <a class="mini-article" href="/how-much-world/prices/hotel-prices-world.html">
-        <small>テーマ比較</small>
-        <strong>世界の「普通ホテル」1泊相場まとめ</strong>
-      </a>
-      <a class="mini-article" href="/how-much-world/prices/dubai-doha-middle-east.html">
-        <small>中東・湾岸エリア</small>
-        <strong>ドバイのラテ900円とドーハ地下鉄300円</strong>
-      </a>
-    </div>
-
-    <article class="feature-card" style="margin-top:20px;">
+    <article class="feature-card">
       <div class="feature-thumb">
         <img src="https://saru-studio.com/how-much-world/images/chart_what_10_buys_en.png" alt="HIGHER OR LOWER? 世界の物価2択クイズ" width="1200" height="1500" />
       </div>
       <div class="feature-body">
         <div>
-          <span class="tag">NEW / GAME #2</span>
+          <span class="tag">GAME #2</span>
           <h2 style="margin-top:10px;">HIGHER OR LOWER?</h2>
           <p class="feature-sub">世界の物価2択クイズ</p>
           <p style="margin-top:8px;">
-            世界100品目から2つが登場。「どっちが高い？」をタップするだけのスピード2択クイズ。1回ミスするまで連続正解記録に挑戦できます！
+            世界100品目から2つが登場。「どっちが高い？」をタップするだけのスピード2択クイズ。1回ミスするまで連続正解記録に挑戦でき、結果カードを4:5画像でSNS共有できます。
           </p>
         </div>
         <div class="feature-actions">
@@ -476,18 +495,108 @@
       </div>
     </article>
 
+    <div class="section-title">
+      <span>世界の物価コラム・ランキング（代表ガイド）</span>
+      <small><a href="/how-much-world/prices/">全一覧を見る →</a></small>
+    </div>
+
+    <div class="article-list">
+      <a class="mini-article" href="/how-much-world/prices/price-ratio-guide.html">
+        <small>攻略・早見表</small>
+        <strong>項目別・世界の価格倍率早見表</strong>
+        <span>飲食1.32倍・サービス1.46倍・家賃ホテル3.20倍の理由と節約戦略。</span>
+      </a>
+      <a class="mini-article" href="/how-much-world/prices/tokyo-vs-newyork.html">
+        <small>2大都市比較</small>
+        <strong>東京 vs ニューヨーク物価徹底比較</strong>
+        <span>ラーメン3.8倍・ホテル2.7倍・家賃5.25倍を税・チップ・為替で分解。</span>
+      </a>
+      <a class="mini-article" href="/how-much-world/prices/travel-budget-asia.html">
+        <small>旅行予算ガイド</small>
+        <strong>アジア人気13都市のリアル滞在費</strong>
+        <span>3泊4日の食費・宿・交通モデル予算と国別の注意点。</span>
+      </a>
+      <a class="mini-article" href="/how-much-world/prices/travel-budget-europe.html">
+        <small>旅行予算ガイド</small>
+        <strong>ヨーロッパ主要都市のリアル滞在費</strong>
+        <span>西欧・北欧・南東欧の価格差と旅行コストを抑えるコツ。</span>
+      </a>
+      <a class="mini-article" href="/how-much-world/prices/big-mac-zurich.html">
+        <small>スイス・チューリッヒ</small>
+        <strong>ビッグマックが約1,350円になる理由</strong>
+        <span>高賃金・農業保護・フラン高が生む世界トップ級の価格構造。</span>
+      </a>
+      <a class="mini-article" href="/how-much-world/prices/nyc-ramen-tip.html">
+        <small>アメリカ・ニューヨーク</small>
+        <strong>ラーメン1杯が約3,800円になる仕組み</strong>
+        <span>本体価格に州税とチップ20%が上乗せされる会計ルールを解説。</span>
+      </a>
+      <a class="mini-article" href="/how-much-world/prices/san-francisco-rent.html">
+        <small>アメリカ・サンフランシスコ</small>
+        <strong>ワンルーム家賃が約42万円になる背景</strong>
+        <span>テック産業の所得水準と住宅供給制限が生む都市コスト。</span>
+      </a>
+      <a class="mini-article" href="/how-much-world/prices/bangkok-gap.html">
+        <small>タイ・バンコク</small>
+        <strong>水50円 vs 高級バー2,600円の52倍格差</strong>
+        <span>ローカル経済と観光・富裕層経済が並存するアジア大都市の現実。</span>
+      </a>
+      <a class="mini-article" href="/how-much-world/prices/coffee-prices-world.html">
+        <small>テーマ横断比較</small>
+        <strong>コーヒー1杯の世界地図：200円〜1,400円</strong>
+        <span>立ち飲みバールから観光広場カフェまで立地と価格の関係。</span>
+      </a>
+    </div>
+
+    <div class="section-title">
+      <span>Saru Studio のデータ作成基準・編集方針</span>
+      <small><a href="/how-much-world/about.html">詳細を読む →</a></small>
+    </div>
+
+    <section class="editorial-box">
+      <h3>「数字の丸暗記」ではなく「価格の構造」が分かるサイトを目指して</h3>
+      <p>
+        当サイトの物価データは、海外旅行者・駐在予定者・学生の方が各国の相場感を直感的に掴めるよう、<strong>公開生活費統計・各国公共交通の公式料金・主要国際指標（The Economist Big Mac Index 等）</strong>を横断的に参照し、独自の基準（2026年市街地目安・<code>1 USD = 150 JPY</code>）で整理したものです。
+      </p>
+      <ul>
+        <li>アメリカ・カナダ等のチップ文化圏では、外食やサービスの価格に<strong>一般的な税＋標準チップ（15〜20%）を含めた最終支払額</strong>を基準にしています。</li>
+        <li>各解説記事では、金額そのものだけでなく<strong>1日予算のモデル・節約のコツ・よくある会計トラブル・FAQ</strong>まで踏み込んでまとめています。</li>
+        <li><strong>春・秋の年2回</strong>を目安に定期見直しを行い、大きな為替変動やインフレ改定があった項目を順次アップデートしています。</li>
+      </ul>
+    </section>
+
+    <div class="section-title">
+      <span>よくある質問（FAQ）</span>
+      <small>HELP &amp; FAQ</small>
+    </div>
+
+    <div class="faq-list">
+      <div class="faq-item">
+        <strong>Q. すべてのゲーム・シミュレーターは無料で使えますか？</strong>
+        <p>はい。会員登録やアプリインストールは不要で、スマートフォン・パソコンのブラウザからすべて無料で利用できます。</p>
+      </div>
+      <div class="faq-item">
+        <strong>Q. 掲載されている物価はどの為替レート・時点の目安ですか？</strong>
+        <p>2026年時点の市街地基準で、比較の一貫性を保つため <code>1 USD = 150 JPY</code> に統一しています。実際の渡航時は最新レートやクレジットカードの海外事務手数料もあわせてご確認ください。</p>
+      </div>
+      <div class="faq-item">
+        <strong>Q. YouTube配信や学校の授業・ブログ記事で引用して大丈夫ですか？</strong>
+        <p>大歓迎です。事前連絡不要で収益化配信・授業投影・データ引用が可能ですが、クレジットとURL表記だけお願いしています。詳細は <a href="/how-much-world/creators.html">配信・動画・授業・引用ガイド</a> をご覧ください。</p>
+      </div>
+    </div>
+
     <section class="info-box" aria-label="サイト案内">
       <div class="info-item">
-        <h3>登録不要・無料</h3>
-        <p>すべてのコンテンツはブラウザだけで完結します。会員登録やインストールは不要です。</p>
+        <h3>運営方針・出典情報</h3>
+        <p>運営概要、データの作成手順、更新スケジュールは <a href="/how-much-world/about.html">運営者情報・調査方針</a> にまとめています。</p>
       </div>
       <div class="info-item">
         <h3>お問い合わせ</h3>
-        <p>不具合のご報告やご感想・ご要望は、<a href="/how-much-world/contact.html">お問い合わせページ</a>（Google フォーム）からお送りいただけます。</p>
+        <p>価格の修正依頼・不具合報告・ご感想・ご要望は、<a href="/how-much-world/contact.html">お問い合わせページ</a>（Google フォーム）からお送りいただけます。</p>
       </div>
       <div class="info-item">
         <h3>ポリシー・配信利用</h3>
-        <p><a href="/how-much-world/privacy.html">プライバシーポリシー</a>・<a href="/how-much-world/terms.html">利用規約・免責事項</a> および <a href="/how-much-world/creators.html">配信・動画・授業・引用ガイド</a> を公開しています。</p>
+        <p><a href="/how-much-world/privacy.html">プライバシーポリシー</a>・<a href="/how-much-world/terms.html">利用規約・免責事項</a> および <a href="/how-much-world/creators.html">配信・引用ガイド</a> を公開しています。</p>
       </div>
     </section>
   </main>
@@ -496,9 +605,12 @@
     <div class="footer-links">
       <a href="/how-much-world/">物価当てクイズ</a>
       <a href="/how-much-world/higher-or-lower/">2択クイズ</a>
+      <a href="/how-much-world/budget/">予算比較</a>
+      <a href="/how-much-world/trip-budget/">旅行予算試算</a>
       <a href="/how-much-world/prices/price-map-chart.html">価格チャート</a>
       <a href="/how-much-world/how-to-play.html">遊び方</a>
       <a href="/how-much-world/prices/">物価解説</a>
+      <a href="/how-much-world/about.html">運営者情報</a>
       <a href="/how-much-world/contact.html">お問い合わせ</a>
       <a href="/how-much-world/privacy.html">プライバシー</a>
       <a href="/how-much-world/terms.html">利用規約</a>
