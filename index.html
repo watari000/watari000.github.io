@@ -118,6 +118,12 @@
     }
     .header-nav a { color: var(--ink-secondary); }
     .header-nav a:hover { color: var(--green); text-decoration: none; }
+    .btn-play-sm {
+      padding: 6px 14px; border-radius: 6px; background: var(--green); color: #fff !important;
+      font-size: 0.78rem !important; font-weight: 700; box-shadow: 0 2px 0 var(--green-dark);
+      white-space: nowrap;
+    }
+    .btn-play-sm:hover { background: #186247; color: #fff !important; }
 
     main {
       flex: 1;
@@ -384,9 +390,9 @@
       <nav class="header-nav" aria-label="メインナビゲーション">
         <a href="/how-much-world/budget/">予算比較</a>
         <a href="/how-much-world/trip-budget/">旅行試算</a>
-        <a href="/how-much-world/">ゲーム</a>
         <a href="/how-much-world/prices/">物価解説</a>
-        <a href="/how-much-world/about.html">運営方針</a>
+        <a href="/how-much-world/higher-or-lower/">2択クイズ</a>
+        <a class="btn-play-sm" href="/how-much-world/">遊ぶ</a>
       </nav>
     </div>
   </header>
